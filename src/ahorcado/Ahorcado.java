@@ -3,10 +3,11 @@ package ahorcado;
 import java.util.Random;
 
 public class Ahorcado {
-    private static final String[] PALABRAS = {
-        "ORDENADOR", "COMPILADOR", "ALGORITMO", "PROGRAMACION",
-        "VARIABLE", "HERENCIA", "INTERFAZ", "DEPURACION"
-    };
+	private static final String[] PALABRAS = {
+	        "EMBRAGUE", "CARBURADOR", "CIGUENAL", "ALERON",
+	        "SUSPENSION", "TURBOCOMPRESOR", "MUSTANG", "TESTAROSSA",
+	        "CHASSIS", "DIFERENCIAL", "NEUMATICO", "SALPICADERO"
+	    };
 
     private String palabraSecreta;
     private char[] progreso;
@@ -30,5 +31,17 @@ public class Ahorcado {
 
     public String getPalabraSecreta() {
         return palabraSecreta;
+    }
+    
+    public boolean procesarLetra(char letra) {
+        letra = Character.toUpperCase(letra);
+        boolean acierto = false;
+        for (int i = 0; i < palabraSecreta.length(); i++) {
+            if (palabraSecreta.charAt(i) == letra) {
+                progreso[i] = letra;
+                acierto = true;
+            }
+        }
+        return acierto;
     }
 }
